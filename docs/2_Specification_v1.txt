@@ -1,0 +1,135 @@
+Repository: sensitive-column-coverage-gate - Version 1 - 2026-12-24
+
+SPECIFICATION
+
+This document is the Product Requirements Document of sensitive-column-coverage-gate.
+
+It states what the tool must do, in a form that can be tested.
+
+COMMANDS
+
+• sensitive_column_coverage_gate check --schema schema.json --policy policy_map.json
+
+• sensitive_column_coverage_gate table --schema schema.sql --policy policy_map.json
+
+• sensitive_column_coverage_gate population --data people.csv --rules population_rules.json
+
+Common options are --output-format text or json (default text) and --report with a location where the JSON report is also written.
+
+The check and table commands accept --schema-format with json_schema, ddl, header_row or name_list.
+
+Without it, the format comes from the file ending: .json is JSON Schema, .sql or .ddl is DDL, .csv or .tsv is a header row, and .txt or .columns is one name per line.
+
+The check command is the gate and exits with 1 when there is a finding.
+
+The table command prints every column and its status and exits with 0, because it is a view and not a gate.
+
+EXIT CODES
+
+• 0 success.
+
+• 1 a finding or failed gate.
+
+• 2 configuration or schema error.
+
+• 3 unreadable input or location.
+
+• 4 internal error.
+
+MUST-HAVE REQUIREMENTS
+
+• requirement_every_column_listed - every column of the schema appears in the coverage table, with full path for nested fields.
+
+• requirement_unclassified_fails - a column with no declaration is the finding unclassified_column.
+
+• requirement_approved_technique - a sensitive column with no technique is the finding sensitive_column_without_technique, and a technique outside the class list is technique_not_approved.
+
+• requirement_class_has_technique - a column of a sensitive class that approves no technique is the finding sensitive_class_has_no_approved_technique.
+
+• requirement_reversal_rule - a reversible technique on a sensitive column whose zone is not listed for the class is the finding reversal_not_allowed_in_zone.
+
+• requirement_stale_declaration - a declaration that names no column of the schema is a warning.
+
+• requirement_hashes - the report prints the Secure Hash Algorithm 256 (SHA-256) digest of the schema file and of the policy file.
+
+• requirement_fail_closed - any schema construct that could hide columns and is not understood ends the run with exit code 2.
+
+• requirement_no_cell_values - no value from a data cell, a default value, an example or an enumeration appears in any output or error message.
+
+• requirement_duplicate_keys - a repeated key in any JSON or YAML document is refused with exit code 2.
+
+• requirement_size_limits - schema files up to 16 mebibytes, policy and rules files up to 4 mebibytes, data files up to 256 mebibytes. A larger input ends with exit code 3.
+
+• requirement_locations - inputs and the report may be local paths, and gs://, s3:// or abfss:// when built with the cargo feature cloud_storage. A cargo feature is an optional part chosen when the program is built.
+
+YAML is a plain text data format that uses indentation.
+
+POLICY MAP
+
+The policy map is JSON or YAML with these keys.
+
+• policy_map_version, which is 1.
+
+• techniques, each with reversible true or false.
+
+• classes, each with sensitive true or false, approved_techniques, and reversal_allowed_zones.
+
+• default_zone, optional.
+
+• columns, keyed by full column path, each with class, and optionally technique and zone.
+
+An unknown key, or a class or technique name that is not defined, is a configuration error.
+
+A sensitive column with a reversible technique and no zone, when there is no default_zone, fails the reversal rule.
+
+A column of a class that is not sensitive needs no technique, and the reversal rule does not apply to it.
+
+SCHEMA READING RULES
+
+• DDL: CREATE TABLE and ALTER TABLE statements add, rename and drop columns. Unquoted names are lowercased and quoted names keep their case. STRUCT fields are listed as parent.child. Type arguments that are not numbers are not printed.
+
+• DDL that is refused: CREATE TABLE AS SELECT, LIKE, INHERITS, PARTITION OF, SELECT INTO, unknown ALTER TABLE actions, and table statements that are not separated by semicolons.
+
+• JSON Schema: properties, items, allOf, anyOf, oneOf, then, else, dependentSchemas, dependencies and local $ref are followed. patternProperties, schema-valued additionalProperties, prefixItems and remote $ref are refused. Names containing a dot or a square bracket are refused. Array members are written with [].
+
+• Header row and name list: duplicate names are refused. A header field that is empty, is only digits, or contains an at sign is refused without printing it, because it looks like a data row.
+
+POPULATION REPORT (awaiting the Owner's confirmation)
+
+The rules file holds population_rules_version 1 and a list of dimensions.
+
+Each dimension names a data column, a list of groups, and optionally maximum_undeclared_percent.
+
+Each group has a name, a list of values that belong to it, and minimum_count or minimum_percent or both.
+
+Percentages have at most four decimal places and are compared with whole-number arithmetic.
+
+The report prints group names taken from the rules file and counts, never values from the data.
+
+Findings are group_below_minimum_count, group_below_minimum_percent, undeclared_share_above_maximum and no_data_rows.
+
+NON-FUNCTIONAL REQUIREMENTS
+
+• Deterministic output with no clock and no random numbers.
+
+• No network use for local inputs.
+
+• Runs on open source platforms, Google Cloud, Amazon Web Services and Microsoft Azure.
+
+• Apache-2.0 licence, version 0.1.0, standalone.
+
+ACCEPTANCE EXAMPLE
+
+Given a table with a phone_number column and a policy map that does not declare it, check exits with 1 and names users.phone_number.
+
+OPEN QUESTIONS, WITH THE DEFAULT TAKEN
+
+• Should the population report stay in this tool? Default: yes, as the command population.
+
+• Should table exit with 1 on findings? Default: no, only check is the gate.
+
+• Should a stale declaration fail the gate? Default: no, it is a warning.
+
+• Should column declarations live in a separate file? Default: no, they are in the policy map.
+
+• Should classes be read from annotations inside JSON Schema? Default: no, only the policy map declares.

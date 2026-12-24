@@ -1,0 +1,51 @@
+Repository: sensitive-column-coverage-gate - Version 1 - 2026-12-24
+
+ARCHITECTURE
+
+The tool is one Rust crate (a package of code) holding a library and a thin command-line program.
+
+MODULES
+
+• error_model - the kinds of error and their exit codes.
+
+• strict_documents - JSON and YAML reading that refuses repeated keys, aliases and deep nesting.
+
+• storage - a small interface for reading and writing locations, with a local adapter.
+
+• cloud_storage - adapters for gs://, s3:// and abfss://, built only with the feature cloud_storage.
+
+• schema_reading - JSON Schema, header row and name list readers, and the choice of format.
+
+• definition_language - the DDL reader.
+
+• policy_map - loading and checking of the policy map.
+
+• coverage - the judge for columns.
+
+• population - the judge for population groups (awaiting the Owner's confirmation).
+
+• report_writer - text and JSON output.
+
+• command_line - argument reading and the running of one command.
+
+DATA FLOW
+
+Bytes come from storage, readers turn them into typed values, a judge turns typed values into a report, and the writer turns the report into text or JSON.
+
+BOUNDARY
+
+The judges do no input or output, so they are tested with real values (the Chicago School of test-driven development).
+
+The command line talks to the world only through the storage interface, so it is tested with a stand-in storage (the London School of test-driven development).
+
+PLATFORMS
+
+The same core runs everywhere, and only the storage adapter differs.
+
+PUBLISHED SCHEMAS
+
+The folder schemas holds JSON schemas for the policy map, the population rules, the coverage report and the population report.
+
+CONFORMANCE
+
+The folder conformance holds example inputs with expected output bytes and exit codes, which any future library must reproduce.

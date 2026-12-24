@@ -1,0 +1,17 @@
+Repository: sensitive-column-coverage-gate - Version 1 - 2026-12-24
+
+DEMONSTRATION
+
+This is the plan for showing the tool, using synthetic example data only.
+
+• Show a small users table in DDL and a policy map that declares every column, and run check, which passes.
+
+• Add a phone_number column with ALTER TABLE and run check again, which fails and names users.phone_number.
+
+• Declare tokenization for it in the training zone where reversal is not allowed, and show the reversal finding.
+
+• Change the technique to redaction and show the gate passing.
+
+• Run table to show the coverage table.
+
+• Run population on a synthetic file and show one group below its minimum.

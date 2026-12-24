@@ -1,0 +1,83 @@
+Repository: sensitive-column-coverage-gate - Version 1 - 2026-12-24
+
+PSEUDOCODE
+
+This document is written in English Readable Code (ERC), which is precise English that can be translated into program code.
+
+FUNCTION: read a schema
+
+Define a function called schema_reading_read with parameters bytes and format.
+
+If format is ddl, split the text into statements and apply each table statement to an ordered list of columns.
+
+If format is json_schema, walk the document tree and collect one column for each leaf property.
+
+If format is header_row or name_list, collect one column for each name.
+
+If the list of columns is empty, return a schema error.
+
+Return the list of columns.
+
+FUNCTION: load a policy map
+
+Define a function called policy_map_load with parameter bytes.
+
+Parse the document, refusing repeated keys.
+
+For each class, check that every approved technique is defined.
+
+For each column declaration, check that its class is defined and its technique, if any, is defined.
+
+Return the policy map.
+
+FUNCTION: judge coverage
+
+Define a function called coverage_evaluate with parameters columns and policy.
+
+Set findings to an empty list.
+
+For each column in columns, do the following.
+
+If the policy has no declaration for the column name, add the finding unclassified_column and continue.
+
+If the class of the declaration is not sensitive, mark the column as passed and continue.
+
+If the class approves no technique, add the finding sensitive_class_has_no_approved_technique.
+
+If the declaration has no technique, add the finding sensitive_column_without_technique and continue.
+
+If the class approves at least one technique and the declared technique is not among them, add the finding technique_not_approved.
+
+Set zone to the zone of the declaration, or else the default zone of the policy.
+
+If the technique is reversible and zone is not in the reversal zones of the class, add the finding reversal_not_allowed_in_zone.
+
+For each declaration whose name is not in columns, add a stale declaration warning.
+
+Return the coverage report.
+
+FUNCTION: judge population coverage
+
+Define a function called population_evaluate with parameters data and rules.
+
+Read the header row of data and find the position of each dimension column.
+
+If a dimension column is not in the header, return a configuration error.
+
+For each data row, add one to the total and, for each dimension, add one to the matching group or else to the undeclared count.
+
+For each group, compare the count with its minimum count, and compare count times one million with the minimum parts per million times the total.
+
+Compare the undeclared count with the maximum in the same way.
+
+Return the population report.
+
+FUNCTION: run the program
+
+Define a function called command_line_run with parameters arguments and storage.
+
+Read the inputs through storage, run the matching judge, and write the report.
+
+Return exit code 1 if the command is a gate and the report has findings, else return 0.
+
+If an error occurs, print its message and return its exit code.

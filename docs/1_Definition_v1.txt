@@ -1,0 +1,129 @@
+Repository: sensitive-column-coverage-gate - Version 1 - 2026-12-24
+
+DEFINITION
+
+This document is the Vision Document of sensitive-column-coverage-gate, written in the Definition phase of the Definition, Specification, Pseudocode, Architecture, Refinement, Completion, and Demonstration (DSPARCD) method.
+
+THE ESSENCE IN ONE SENTENCE
+
+sensitive-column-coverage-gate reads plain schema files and a policy map, and fails a build when a column has no declared class, when a sensitive column has no approved protection technique, or when a reversible technique is used where reversal is not allowed.
+
+A column is one named field in a table, such as email or birth_date.
+
+A schema is the description of the columns of a table.
+
+A policy map is a file that says which classes of data exist, which protection techniques each class may use, and which column belongs to which class.
+
+A protection technique is a way of hiding personal data, such as masking (hiding part of a value), tokenization (swapping a value for a stand-in), bucketing (grouping into ranges), redaction (removal) or format-preserving encryption (scrambling that keeps the shape of the value).
+
+A technique is reversible when the original value can be recovered.
+
+A zone is a named place where data is used, such as a training zone or a restricted vault zone.
+
+THE PROBLEM
+
+If a new column is added later and nobody classifies it, it can flow into model training without any review.
+
+For example, a table gains a phone_number column, nobody declares a class for it, and it is used to train a model.
+
+Privacy officers and data engineers feel this pain.
+
+WHAT IT IS
+
+• A small, deterministic command-line program written in the Rust programming language.
+
+• A gate that reads JavaScript Object Notation (JSON) Schema files, Data Definition Language (DDL) text (the part of the Structured Query Language (SQL) that creates tables), and column header lists.
+
+• A printer of a coverage table, as text or as JSON.
+
+• A second, smaller gate that reports how well each declared population group is covered by the rows of a comma-separated values (CSV) file.
+
+WHAT IT IS NOT
+
+• It does not detect personal data.
+
+• It does not apply masking, tokenization or any other technique.
+
+• It does not connect to a database.
+
+• It does not check that the declared technique was really applied to the data.
+
+• It does not check that a class was chosen correctly.
+
+• It is not tied to any cloud or vendor.
+
+THE NAMED GAP
+
+No tool that was found reads plain schema files and a policy map, with no database and no vendor account, and fails when a column is unclassified, when a sensitive class has no approved technique, or when a reversible technique is used in a zone where reversal is not allowed.
+
+PRIOR-ART RECORD
+
+The searches below were run again on 2026-12-24 before writing.
+
+• Search: open source CI gate fail build if database column has no data classification and approved masking technique per class.
+
+• Search: policy as code schema column classification coverage check command line tool PII masking policy map DDL lint.
+
+• Search: lint SQL migrations unclassified columns personal data annotation enforce tokenization reversible rule github.
+
+• Search: Privado Bearer fides privacy declarations fail CI when new field not annotated data category ctl evaluate.
+
+• Search: population coverage report representation of demographic groups dataset gate command line minimum share per group open source.
+
+• Search: bytebase SQL review rule column classification required masking policy CI check unclassified column open source license.
+
+• Search: dbmask github classification coverage check masking unclassified columns fail CI.
+
+• Search: datacontract cli data classification lint require classification for every field fail contract test 2026.
+
+• Repository searches on GitHub for dbmask, data classification gate, column classification ci, and pii coverage.
+
+Pages and files actually opened:
+
+• dbt-bouncer repository page and its column check source (MIT licence, last push 2026-12-20). dbt is a tool for managing data transformations. Its column checks can require metadata keys, and it works only on dbt projects. No policy of approved technique per class and no reversal rule was seen.
+
+• dbmask repository page and README (MIT licence, last push 2026-11-07). It detects sensitive columns by sampling a live database, masks them, and verifies the masking. It fails on unresolved columns in its own workflow. It reads databases, not plain schema files, and no class to approved technique policy or zone rule for reversal was seen.
+
+• effaced lint reference page (the repository is Apache-2.0, last push 2026-09-19). It reports unannotated fields of SQLAlchemy models as questions for a human, for the General Data Protection Regulation (GDPR), and does not check techniques or reversal.
+
+• Bytebase data classification page. Classification is stored in the Bytebase server, and a masking algorithm is chosen per level. The page does not say that an unclassified column fails a build.
+
+• Ethyca Fides evaluation page. The page did not say how unannotated fields or techniques are handled, so this claim is UNVERIFIED.
+
+• Aequitas command line page (MIT licence, last push 2026-05-12). It needs model scores and labels and does not gate on the share of each group.
+
+Pages that failed to load (HTTP 404): three Redgate article addresses and one dbt-bouncer documentation address. The Redgate approach is commercial and is described here only from search summaries, so it is UNVERIFIED.
+
+datacontract-cli (MIT, last push 2026-12-24) and dbt-checkpoint are named from search summaries and the proposals record only, so claims about them are UNVERIFIED.
+
+VERDICT: PARTIAL.
+
+Something exists for the presence half inside dbt projects, and inside live databases, but the gap above was not found filled.
+
+For the population report, general data quality tools and Python libraries can compute group shares when a person writes the checks, so this half is a convenience and a weak gap.
+
+THE FOLDED-IN PART, AWAITING THE OWNER'S CONFIRMATION
+
+The population coverage report was folded into this tool from the thin gap named population_coverage_report.
+
+This is a decision taken on the Owner's behalf, to be confirmed or reversed by the Owner.
+
+GUIDING PRINCIPLES
+
+• principle_fail_closed - anything the tool cannot understand in a schema stops the run, so that no column is skipped silently.
+
+• principle_no_cell_values - reports never print values taken from data cells.
+
+• principle_same_input_same_answer - the same input produces the same bytes on every machine.
+
+• principle_explain_every_verdict - every finding names the column, the rule, and the reason.
+
+• principle_stand_alone - the tool shares no code with any other tool.
+
+SUCCESS LOOKS LIKE
+
+A new unclassified column in a schema file turns the build red with a message that names the column.
+
+CHANGE LOG
+
+• Version 1, 2026-12-24: first Definition.

@@ -1,0 +1,9 @@
+Repository: sensitive-column-coverage-gate - Version 1 - 2026-12-24
+
+COMPLETION
+
+Nothing is built yet.
+
+No code exists, no test has run, and no platform has been tested.
+
+This document will be replaced by a new version with measured results after the build.
