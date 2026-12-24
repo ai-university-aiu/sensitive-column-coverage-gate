@@ -1,0 +1,69 @@
+Repository: sensitive-column-coverage-gate - Version 2 - 2026-12-24
+
+COMPLETION
+
+Version 0.1.0 is built.
+
+WHAT IS BUILT
+
+• The commands check, table and population, with text and JSON output and a report location.
+
+• Readers for JSON Schema, DDL text, header rows and name lists.
+
+• Four JSON schemas in the schemas folder and 9 conformance cases.
+
+• Optional cloud storage adapters behind the cargo feature cloud_storage.
+
+MEASURED RESULTS
+
+All runs were on one Linux machine with rustc 1.96.0.
+
+• cargo test: 28 tests, 28 passed.
+
+• cargo test --all-features: 33 tests, 33 passed, of which 3 emulator tests print a skip note unless EMULATOR_TESTS is 1.
+
+• With EMULATOR_TESTS set to 1: 33 tests, 33 passed.
+
+• cargo clippy --all-targets with and without --all-features: no warnings.
+
+• Comment check: 1525 code lines, 12 without a comment above them, all of them inside one quoted text block in tests/common/mod.rs, where a comment cannot be placed.
+
+• A schema of 20,000 one-column tables was checked in about 0.33 seconds with about 28 megabytes of memory, on a 12th generation Intel Core i7-12700H.
+
+PLATFORMS
+
+• Local files: tested on Linux.
+
+• Amazon S3: read and write tested against the moto emulator only.
+
+• Azure Blob Storage: read and write tested against the Azurite emulator only.
+
+• Google Cloud Storage: read tested against the fake-gcs-server emulator only, and writes are untested.
+
+• No real cloud was contacted.
+
+• macOS and Windows are untested.
+
+HOW THE TESTS WERE WRITTEN
+
+The first Chicago School tests of the readers and judges and the cloud adapter tests were seen to fail before the code existed, as were the tests for faults found in review of the DDL reader.
+
+The London School command line tests, the property tests, the conformance cases, the schema tests and the emulator tests were not seen to fail before the code they test existed.
+
+The conformance expected outputs were recorded from the program and then read by eye, so they guard against change and are not an independent proof.
+
+NOT DONE OR NOT PROVEN
+
+• The DDL reader is not a full SQL parser, and a dialect form that was not thought of could be read wrongly.
+
+• No independent review of the code was made.
+
+• There is no service interface and there are no client libraries for other languages.
+
+• Coverage checks declarations only, not whether a technique was applied to the data.
+
+• The population report awaits the Owner's confirmation.
+
+PRIOR ART
+
+The searches were run on 2026-12-24, the day of the first release, and the verdict PARTIAL in the Definition stands.

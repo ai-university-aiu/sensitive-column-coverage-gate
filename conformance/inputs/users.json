@@ -1,0 +1,1 @@
+{"type":"object","properties":{"users":{"type":"object","properties":{"identifier":{"type":"integer"},"email":{"type":"string"}}}}}

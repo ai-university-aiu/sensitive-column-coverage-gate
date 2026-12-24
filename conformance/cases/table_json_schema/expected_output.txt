@@ -1,0 +1,8 @@
+schema_sha256: d9fcb0f53cd3efa0edcdc60049f38145bb1562cc7c68c377e06b2a7e2d7d87cd
+policy_sha256: 5da304686f59a90db21411b87b983163fdd2a3a82213983e8740c3548bfa5c67
+column            type     class              sensitive  technique     zone             status
+users.identifier  integer  public             no         -             training_zone    passed
+users.email       string   direct_identifier  yes        tokenization  restricted_zone  passed
+warning: stale declaration: "users.birth_date" is not a column of this schema
+warning: stale declaration: "users.full_name" is not a column of this schema
+columns: 2, findings: 0, warnings: 2, verdict: passed

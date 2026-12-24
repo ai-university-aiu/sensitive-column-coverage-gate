@@ -1,0 +1,12 @@
+policy_map_version: 1
+techniques:
+  redaction:
+    reversible: false
+classes:
+  direct_identifier:
+    sensitive: true
+    approved_techniques: [redaction]
+columns:
+  email:
+    class: direct_identifier
+    technique: redaction

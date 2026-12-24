@@ -1,0 +1,1 @@
+table --schema inputs/users.json --policy inputs/policy_map.json
