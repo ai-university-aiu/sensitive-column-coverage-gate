@@ -1,0 +1,85 @@
+Sensitive Column Coverage Gate: Failing a Build When a Column Has No Decided Protection
+
+Author: D. R. Dison, Founder of AIU (Artificial Intelligence University). Creator and Owner of PrologAI and Mentova. Open Researcher and Contributor ID (ORCID): 0009-0001-9246-5758. (https://www.linkedin.com/in/d-r-dison/)
+
+ABSTRACT
+
+A column is one named field in a table, such as email or birth_date.
+
+When a new column holding personal data is added and nobody classifies it, it can flow into the training of a machine learning model without review.
+
+This paper presents sensitive_column_coverage_gate, a small open source command-line program that reads plain schema files and a policy map and fails a build when a column has no declared class, when a sensitive column has no approved protection technique, or when a reversible technique is used where reversal is not allowed.
+
+THE PROBLEM
+
+A protection technique hides personal data, for example by masking (hiding part of a value), tokenization (swapping a value for a stand-in), bucketing (grouping into ranges) or redaction (removal).
+
+Some techniques are reversible, meaning that the original value can be recovered.
+
+A written rule that says which technique each kind of data needs does little if nothing checks that every column has been considered.
+
+RELATED WORK
+
+dbt-bouncer can require metadata keys on columns, and works on projects of the data transformation tool dbt.
+
+dbmask samples a live database, detects sensitive columns, masks them and verifies the masking.
+
+A lint in the effaced project reports unannotated fields of SQLAlchemy models as questions for a human.
+
+Bytebase stores classifications in its server and chooses a masking algorithm for each level.
+
+These were read on 2026-12-24.
+
+No tool was found that reads plain schema files with no database and no vendor account and applies the three rules above; this is a statement about what our searches found, not a proof that none exists.
+
+METHOD
+
+The schema may be a JavaScript Object Notation (JSON) Schema, Data Definition Language (DDL) text, a header row or a list of names.
+
+The policy map declares techniques and whether each is reversible, classes and the techniques each approves, the zones where reversal is allowed, and one declaration for each column.
+
+A zone is a named place where data is used.
+
+The judge is a pure lookup: for each column it finds the declaration, the class and the technique, and applies the rules.
+
+Nothing is guessed from column names or data, so the same input always gives the same output.
+
+The guiding rule is to fail closed: a construct that could hide a column and is not understood ends the run with an error.
+
+This costs something, because some valid scripts are refused.
+
+A second command reports, for declared groups of a comma-separated values (CSV) file, whether each group has enough rows or a large enough share, comparing with whole numbers and printing no data values.
+
+IMPLEMENTATION
+
+The program is written in Rust, with its own small DDL reader.
+
+The default build reads local files only, and an optional build feature adds the storage services of three cloud platforms.
+
+MEASUREMENTS
+
+On one Linux machine, 28 tests passed in the default build and 33 passed with all features, including 3 tests against local storage emulators.
+
+The tests are small hand-written cases, three generated-input property tests and 9 recorded conformance cases, not a study of real schemas.
+
+A generated schema of 20,000 one-column tables was checked in about 0.33 seconds on a 12th generation Intel Core i7-12700H.
+
+No real cloud service was contacted, and writing to Google Cloud Storage is untested.
+
+LIMITATIONS
+
+The tool checks declarations only.
+
+It does not detect personal data, apply any technique, or confirm that a declared technique was applied.
+
+It cannot tell whether a class was chosen correctly.
+
+The DDL reader is not a full Structured Query Language (SQL) parser, and a dialect form that was not thought of could be read wrongly.
+
+No independent review of the code was made.
+
+AVAILABILITY
+
+The code is at https://github.com/ai-university-aiu/sensitive-column-coverage-gate under the Apache-2.0 licence.
+
+Copyright (C) 2026 by D. R. Dison (LinkedIn) All rights reserved. No part of this work may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording, or otherwise, without the prior written permission of the publisher, D. R. Dison, except as provided by U.S. Copyright Law or for the use of brief quotations in a review. Acknowledgment: This work was produced with the aid of various technological tools, including Work Processing Tools (WPT), Desktop Publishing Tools (DPT), Image Processing Tools (IPT), and Artificial Intelligence Tools (AIT).

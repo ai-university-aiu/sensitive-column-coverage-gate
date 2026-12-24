@@ -1,0 +1,1 @@
+population --data inputs/people.csv --rules inputs/population_rules_met.json --output-format json

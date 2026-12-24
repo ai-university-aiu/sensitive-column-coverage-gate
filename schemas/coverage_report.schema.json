@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "coverage_report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_version",
+    "command",
+    "verdict",
+    "policy_sha256",
+    "schema_sha256",
+    "columns",
+    "findings",
+    "warnings"
+  ],
+  "properties": {
+    "report_version": {
+      "const": 1
+    },
+    "command": {
+      "enum": [
+        "check",
+        "table"
+      ]
+    },
+    "verdict": {
+      "enum": [
+        "passed",
+        "failed"
+      ]
+    },
+    "policy_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "schema_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "column",
+          "type_name",
+          "class",
+          "sensitive",
+          "technique",
+          "zone",
+          "status"
+        ],
+        "properties": {
+          "column": {
+            "type": "string"
+          },
+          "type_name": {
+            "type": "string"
+          },
+          "class": {
+            "type": "string"
+          },
+          "sensitive": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "technique": {
+            "type": "string"
+          },
+          "zone": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "passed",
+              "failed"
+            ]
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "column",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              "unclassified_column",
+              "sensitive_column_without_technique",
+              "technique_not_approved",
+              "sensitive_class_has_no_approved_technique",
+              "reversal_not_allowed_in_zone"
+            ]
+          },
+          "column": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

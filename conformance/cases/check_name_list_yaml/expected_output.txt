@@ -1,0 +1,3 @@
+schema_sha256: 7e55d96975c74c0b895484d255372b379317fcd8bd432a7516706a4f1a727f99
+policy_sha256: 85cf972bbd9a9e6f32f3b87446643c50c46046150d898e57da83b622d7679bd3
+columns: 1, findings: 0, warnings: 0, verdict: passed

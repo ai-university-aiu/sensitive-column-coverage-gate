@@ -1,0 +1,43 @@
+Repository: sensitive-column-coverage-gate - Version 2 - 2026-12-24
+
+REFINEMENT
+
+TEST PLAN
+
+• Chicago School tests run the readers and judges with real values and check results.
+
+• London School tests run the command line with a stand-in storage and check which locations are read and written.
+
+• Property tests generate many tables and check that every undeclared column is always found.
+
+• Conformance tests run the built program on fixed cases and compare bytes and exit codes.
+
+• Emulator tests run the cloud adapters against local storage look-alikes when EMULATOR_TESTS is set to 1.
+
+EDGE CASES
+
+• A renamed column is unclassified under its new name.
+
+• A column added by ALTER TABLE is listed.
+
+• Two table statements with no semicolon between them stop the run and do not hide the second table.
+
+• A default value in DDL never appears in output.
+
+• A data row mistaken for a header is refused without being printed.
+
+• A repeated key in the policy map is refused, so that a later entry cannot quietly replace an earlier one.
+
+EDGE CASES ADDED DURING THE BUILD (version 2)
+
+• A column named spatial, fulltext, exclude, key or map is not mistaken for a table rule.
+
+• A less than sign in a rule does not swallow the columns after it.
+
+• A table change hidden inside quoted or dollar quoted text stops the run.
+
+• Very large or repetitive schema text is refused or read quickly.
+
+QUALITY GATE
+
+All tests pass, the linter named clippy reports no warnings, and every line of Rust code carries an English Readable Code comment.

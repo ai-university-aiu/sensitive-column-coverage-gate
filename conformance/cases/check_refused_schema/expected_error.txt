@@ -1,0 +1,1 @@
+error: DDL line 8: only CREATE TABLE with a column list is supported

@@ -1,0 +1,34 @@
+[package]
+name = "sensitive_column_coverage_gate"
+version = "0.1.0"
+edition = "2024"
+description = "Fails a build when a schema column is unclassified, lacks an approved protection technique, or is reversible where it may not be."
+license = "Apache-2.0"
+repository = "https://github.com/ai-university-aiu/sensitive-column-coverage-gate"
+
+[lib]
+name = "sensitive_column_coverage_gate"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sensitive_column_coverage_gate"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.6", features = ["derive"] }
+csv = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.11"
+yaml-rust2 = "0.11"
+futures = { version = "0.3", default-features = false, features = ["std"], optional = true }
+object_store = { version = "0.13", default-features = false, features = ["aws", "gcp", "azure"], optional = true }
+tokio = { version = "1", features = ["rt", "net", "time"], optional = true }
+
+[dev-dependencies]
+base64 = "0.22"
+proptest = "1"
+jsonschema = { version = "0.67", default-features = false }
+
+[features]
+cloud_storage = ["dep:object_store", "dep:tokio", "dep:futures"]

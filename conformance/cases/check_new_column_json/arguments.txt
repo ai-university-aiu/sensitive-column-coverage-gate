@@ -1,0 +1,1 @@
+check --schema inputs/users_new_column.sql --policy inputs/policy_map.json --output-format json

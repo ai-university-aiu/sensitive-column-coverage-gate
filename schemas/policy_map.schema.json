@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "policy_map",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "policy_map_version",
+    "techniques",
+    "classes",
+    "columns"
+  ],
+  "properties": {
+    "policy_map_version": {
+      "const": 1
+    },
+    "techniques": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reversible"
+        ],
+        "properties": {
+          "reversible": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "classes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sensitive"
+        ],
+        "properties": {
+          "sensitive": {
+            "type": "boolean"
+          },
+          "approved_techniques": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reversal_allowed_zones": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "default_zone": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "columns": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "class"
+        ],
+        "properties": {
+          "class": {
+            "type": "string"
+          },
+          "technique": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "zone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

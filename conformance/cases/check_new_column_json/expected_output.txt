@@ -1,0 +1,62 @@
+{
+  "report_version": 1,
+  "command": "check",
+  "verdict": "failed",
+  "policy_sha256": "5da304686f59a90db21411b87b983163fdd2a3a82213983e8740c3548bfa5c67",
+  "schema_sha256": "c8e44bcc04b492d7098b0ae8dea38bbd776f5f099d90dfd0c63f3208a3ee30ad",
+  "columns": [
+    {
+      "column": "users.identifier",
+      "type_name": "bigint",
+      "class": "public",
+      "sensitive": false,
+      "technique": "",
+      "zone": "training_zone",
+      "status": "passed"
+    },
+    {
+      "column": "users.email",
+      "type_name": "varchar(200)",
+      "class": "direct_identifier",
+      "sensitive": true,
+      "technique": "tokenization",
+      "zone": "restricted_zone",
+      "status": "passed"
+    },
+    {
+      "column": "users.birth_date",
+      "type_name": "date",
+      "class": "quasi_identifier",
+      "sensitive": true,
+      "technique": "bucketing",
+      "zone": "training_zone",
+      "status": "passed"
+    },
+    {
+      "column": "users.full_name",
+      "type_name": "text",
+      "class": "direct_identifier",
+      "sensitive": true,
+      "technique": "redaction",
+      "zone": "training_zone",
+      "status": "passed"
+    },
+    {
+      "column": "users.phone_number",
+      "type_name": "text",
+      "class": "",
+      "sensitive": null,
+      "technique": "",
+      "zone": "",
+      "status": "failed"
+    }
+  ],
+  "findings": [
+    {
+      "code": "unclassified_column",
+      "column": "users.phone_number",
+      "message": "the column has no declared class"
+    }
+  ],
+  "warnings": []
+}

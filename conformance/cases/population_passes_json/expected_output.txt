@@ -1,0 +1,39 @@
+{
+  "report_version": 1,
+  "command": "population",
+  "verdict": "passed",
+  "data_sha256": "bedf080f2907306a51ac6b262eeae4bdc235f67089765dad3af06a7671b67281",
+  "rules_sha256": "1625a9eadc26b39d063a9c9d7b77fcad088a3c932556be6c75f19506d76b4e1d",
+  "total_rows": 8,
+  "groups": [
+    {
+      "dimension": "age_band",
+      "group": "young_adult",
+      "count": 2,
+      "percent": "25.0000",
+      "status": "passed"
+    },
+    {
+      "dimension": "age_band",
+      "group": "middle_age",
+      "count": 3,
+      "percent": "37.5000",
+      "status": "passed"
+    },
+    {
+      "dimension": "age_band",
+      "group": "older_adult",
+      "count": 1,
+      "percent": "12.5000",
+      "status": "passed"
+    },
+    {
+      "dimension": "age_band",
+      "group": "(undeclared or missing)",
+      "count": 2,
+      "percent": "25.0000",
+      "status": "passed"
+    }
+  ],
+  "findings": []
+}

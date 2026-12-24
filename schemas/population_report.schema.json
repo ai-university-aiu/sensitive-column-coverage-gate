@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "population_report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_version",
+    "command",
+    "verdict",
+    "data_sha256",
+    "rules_sha256",
+    "total_rows",
+    "groups",
+    "findings"
+  ],
+  "properties": {
+    "report_version": {
+      "const": 1
+    },
+    "command": {
+      "const": "population"
+    },
+    "verdict": {
+      "enum": [
+        "passed",
+        "failed"
+      ]
+    },
+    "data_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "rules_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "total_rows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "dimension",
+          "group",
+          "count",
+          "percent",
+          "status"
+        ],
+        "properties": {
+          "dimension": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "percent": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "passed",
+              "failed"
+            ]
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "dimension",
+          "group"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              "group_below_minimum_count",
+              "group_below_minimum_percent",
+              "undeclared_share_above_maximum",
+              "no_data_rows"
+            ]
+          },
+          "dimension": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+data_sha256: bedf080f2907306a51ac6b262eeae4bdc235f67089765dad3af06a7671b67281
+rules_sha256: a18e3fbf0cf77fe5f3d8e3f4a4a89005d06e13eb2142a979d0f449bbfaebb3ca
+total_rows: 8
+dimension  group                    count  percent  status
+age_band   young_adult              2      25.0000  passed
+age_band   middle_age               3      37.5000  passed
+age_band   older_adult              1      12.5000  failed
+age_band   (undeclared or missing)  2      25.0000  passed
+finding group_below_minimum_percent: age_band older_adult
+findings: 1, verdict: failed

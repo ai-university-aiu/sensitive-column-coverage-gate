@@ -1,0 +1,5 @@
+{"population_rules_version": 1, "dimensions": [{"column": "age_band", "groups": [
+ {"name": "young_adult", "values": ["18-29"], "minimum_count": 2},
+ {"name": "middle_age", "values": ["30-59"], "minimum_percent": 25},
+ {"name": "older_adult", "values": ["60-99"], "minimum_percent": 10}],
+ "maximum_undeclared_percent": 30}]}

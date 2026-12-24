@@ -1,0 +1,4 @@
+schema_sha256: c8e44bcc04b492d7098b0ae8dea38bbd776f5f099d90dfd0c63f3208a3ee30ad
+policy_sha256: 5da304686f59a90db21411b87b983163fdd2a3a82213983e8740c3548bfa5c67
+finding unclassified_column: users.phone_number: the column has no declared class
+columns: 5, findings: 1, warnings: 0, verdict: failed
